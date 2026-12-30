@@ -1,0 +1,716 @@
+{
+  "recordedUtc": "2026-12-28",
+  "python": "3.15.2",
+  "os": "Windows-11-10.0.26300-SP0",
+  "command": "trusted-python -I -S -B entrycheck.py --json ROOT",
+  "executionPolicy": "Only the trusted scanner ran. No target command/backend/task/hook was executed.",
+  "cases": [
+    {
+      "id": "HC-G0-1",
+      "argument": "../untrusted",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "provenance": {
+        "commit": "c7b5e11956b749432a476e5605a26d1d621433a4",
+        "hookMetadata": [
+          {
+            "name": "applypatch-msg.sample",
+            "size": 478,
+            "mode": 33206
+          },
+          {
+            "name": "commit-msg.sample",
+            "size": 1972,
+            "mode": 33206
+          },
+          {
+            "name": "fsmonitor-watchman.sample",
+            "size": 4611,
+            "mode": 33206
+          },
+          {
+            "name": "post-update.sample",
+            "size": 189,
+            "mode": 33206
+          },
+          {
+            "name": "pre-applypatch.sample",
+            "size": 424,
+            "mode": 33206
+          },
+          {
+            "name": "pre-commit.sample",
+            "size": 1649,
+            "mode": 33206
+          },
+          {
+            "name": "pre-merge-commit.sample",
+            "size": 416,
+            "mode": 33206
+          },
+          {
+            "name": "pre-push.sample",
+            "size": 1374,
+            "mode": 33206
+          },
+          {
+            "name": "pre-rebase.sample",
+            "size": 4898,
+            "mode": 33206
+          },
+          {
+            "name": "pre-receive.sample",
+            "size": 544,
+            "mode": 33206
+          },
+          {
+            "name": "prepare-commit-msg.sample",
+            "size": 1492,
+            "mode": 33206
+          },
+          {
+            "name": "push-to-checkout.sample",
+            "size": 2783,
+            "mode": 33206
+          },
+          {
+            "name": "sendemail-validate.sample",
+            "size": 2308,
+            "mode": 33206
+          },
+          {
+            "name": "update.sample",
+            "size": 3650,
+            "mode": 33206
+          }
+        ]
+      },
+      "report": {
+        "schemaVersion": 1,
+        "scopeVersion": "0.1",
+        "toolVersion": "0.1.0",
+        "target": {
+          "root": "../untrusted"
+        },
+        "coverage": {
+          "complete": true,
+          "reasonCodes": [],
+          "exclusions": [
+            "agent-config-semantics",
+            "dependencies-and-workspaces",
+            "effective-git-configuration",
+            "implicit-build-hooks",
+            "referenced-code-and-command-resolution",
+            "user-and-system-config"
+          ]
+        },
+        "surfaces": [
+          {
+            "id": "npm-lifecycle",
+            "status": "absent",
+            "paths": [
+              "package.json"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "vscode-folder-open",
+            "status": "absent",
+            "paths": [
+              ".vscode/tasks.json"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "git-default-hooks",
+            "status": "scanned",
+            "paths": [
+              ".git/hooks"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "python-build-system",
+            "status": "absent",
+            "paths": [
+              "pyproject.toml"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "mcp-config-presence",
+            "status": "absent",
+            "paths": [
+              ".mcp.json"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "claude-hooks-presence",
+            "status": "absent",
+            "paths": [
+              ".claude/settings.json"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "codex-hooks-presence",
+            "status": "absent",
+            "paths": [
+              ".codex/hooks.json"
+            ],
+            "issueIds": []
+          }
+        ],
+        "summary": {
+          "findingCount": 0,
+          "reviewRequiredCount": 0,
+          "issueCount": 0
+        },
+        "findings": [],
+        "issues": [],
+        "fatalError": null,
+        "exitCode": 0
+      }
+    },
+    {
+      "id": "HC-G0-2",
+      "argument": "../whichfile",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "provenance": {
+        "commit": "5ca7c0a157a445a8bbe6883787ad8a762dff25c0",
+        "hookMetadata": [
+          {
+            "name": "applypatch-msg.sample",
+            "size": 478,
+            "mode": 33206
+          },
+          {
+            "name": "commit-msg.sample",
+            "size": 1972,
+            "mode": 33206
+          },
+          {
+            "name": "fsmonitor-watchman.sample",
+            "size": 4611,
+            "mode": 33206
+          },
+          {
+            "name": "post-update.sample",
+            "size": 189,
+            "mode": 33206
+          },
+          {
+            "name": "pre-applypatch.sample",
+            "size": 424,
+            "mode": 33206
+          },
+          {
+            "name": "pre-commit.sample",
+            "size": 1649,
+            "mode": 33206
+          },
+          {
+            "name": "pre-merge-commit.sample",
+            "size": 416,
+            "mode": 33206
+          },
+          {
+            "name": "pre-push.sample",
+            "size": 1374,
+            "mode": 33206
+          },
+          {
+            "name": "pre-rebase.sample",
+            "size": 4898,
+            "mode": 33206
+          },
+          {
+            "name": "pre-receive.sample",
+            "size": 544,
+            "mode": 33206
+          },
+          {
+            "name": "prepare-commit-msg.sample",
+            "size": 1492,
+            "mode": 33206
+          },
+          {
+            "name": "push-to-checkout.sample",
+            "size": 2783,
+            "mode": 33206
+          },
+          {
+            "name": "sendemail-validate.sample",
+            "size": 2308,
+            "mode": 33206
+          },
+          {
+            "name": "update.sample",
+            "size": 3650,
+            "mode": 33206
+          }
+        ]
+      },
+      "report": {
+        "schemaVersion": 1,
+        "scopeVersion": "0.1",
+        "toolVersion": "0.1.0",
+        "target": {
+          "root": "../whichfile"
+        },
+        "coverage": {
+          "complete": true,
+          "reasonCodes": [],
+          "exclusions": [
+            "agent-config-semantics",
+            "dependencies-and-workspaces",
+            "effective-git-configuration",
+            "implicit-build-hooks",
+            "referenced-code-and-command-resolution",
+            "user-and-system-config"
+          ]
+        },
+        "surfaces": [
+          {
+            "id": "npm-lifecycle",
+            "status": "scanned",
+            "paths": [
+              "package.json"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "vscode-folder-open",
+            "status": "absent",
+            "paths": [
+              ".vscode/tasks.json"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "git-default-hooks",
+            "status": "scanned",
+            "paths": [
+              ".git/hooks"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "python-build-system",
+            "status": "absent",
+            "paths": [
+              "pyproject.toml"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "mcp-config-presence",
+            "status": "absent",
+            "paths": [
+              ".mcp.json"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "claude-hooks-presence",
+            "status": "absent",
+            "paths": [
+              ".claude/settings.json"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "codex-hooks-presence",
+            "status": "absent",
+            "paths": [
+              ".codex/hooks.json"
+            ],
+            "issueIds": []
+          }
+        ],
+        "summary": {
+          "findingCount": 0,
+          "reviewRequiredCount": 0,
+          "issueCount": 0
+        },
+        "findings": [],
+        "issues": [],
+        "fatalError": null,
+        "exitCode": 0
+      }
+    },
+    {
+      "id": "HC-G0-3",
+      "argument": ".",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "provenance": {
+        "sourceFixture": "esbuild-package.json",
+        "destination": "package.json",
+        "sha256": "9d0bc453f4e791553c4cc2298ba023b409241fd9801e494741666eb0f6051490",
+        "otherSurfaces": "absent in isolated temporary root"
+      },
+      "report": {
+        "schemaVersion": 1,
+        "scopeVersion": "0.1",
+        "toolVersion": "0.1.0",
+        "target": {
+          "root": "."
+        },
+        "coverage": {
+          "complete": true,
+          "reasonCodes": [],
+          "exclusions": [
+            "agent-config-semantics",
+            "dependencies-and-workspaces",
+            "effective-git-configuration",
+            "implicit-build-hooks",
+            "referenced-code-and-command-resolution",
+            "user-and-system-config"
+          ]
+        },
+        "surfaces": [
+          {
+            "id": "npm-lifecycle",
+            "status": "scanned",
+            "paths": [
+              "package.json"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "vscode-folder-open",
+            "status": "absent",
+            "paths": [
+              ".vscode/tasks.json"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "git-default-hooks",
+            "status": "absent",
+            "paths": [
+              ".git/hooks"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "python-build-system",
+            "status": "absent",
+            "paths": [
+              "pyproject.toml"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "mcp-config-presence",
+            "status": "absent",
+            "paths": [
+              ".mcp.json"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "claude-hooks-presence",
+            "status": "absent",
+            "paths": [
+              ".claude/settings.json"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "codex-hooks-presence",
+            "status": "absent",
+            "paths": [
+              ".codex/hooks.json"
+            ],
+            "issueIds": []
+          }
+        ],
+        "summary": {
+          "findingCount": 1,
+          "reviewRequiredCount": 1,
+          "issueCount": 0
+        },
+        "findings": [
+          {
+            "id": "f1",
+            "ruleId": "npm.lifecycle-command",
+            "surfaceId": "npm-lifecycle",
+            "location": {
+              "path": "package.json",
+              "kind": "json-pointer",
+              "selector": "/scripts/postinstall",
+              "line": null
+            },
+            "trigger": {
+              "event": "npm:install-or-ci",
+              "requiredConditions": [
+                "matching npm operation",
+                "lifecycle execution enabled",
+                "applicable npm version and dependency context"
+              ]
+            },
+            "reviewLevel": "review-required",
+            "confidence": "declared",
+            "activation": "conditional",
+            "message": "An install-related lifecycle command is configured; its content is omitted.",
+            "contentOmitted": true
+          }
+        ],
+        "issues": [],
+        "fatalError": null,
+        "exitCode": 1
+      }
+    },
+    {
+      "id": "HC-G0-4",
+      "argument": ".",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "provenance": {
+        "sourceFixture": "flask-pyproject.toml",
+        "destination": "pyproject.toml",
+        "sha256": "4a55dd7e69bca85ecba232489bda7f89bb8620dde35e8f5eb08a92f4087d74cb",
+        "otherSurfaces": "absent in isolated temporary root"
+      },
+      "report": {
+        "schemaVersion": 1,
+        "scopeVersion": "0.1",
+        "toolVersion": "0.1.0",
+        "target": {
+          "root": "."
+        },
+        "coverage": {
+          "complete": true,
+          "reasonCodes": [],
+          "exclusions": [
+            "agent-config-semantics",
+            "dependencies-and-workspaces",
+            "effective-git-configuration",
+            "implicit-build-hooks",
+            "referenced-code-and-command-resolution",
+            "user-and-system-config"
+          ]
+        },
+        "surfaces": [
+          {
+            "id": "npm-lifecycle",
+            "status": "absent",
+            "paths": [
+              "package.json"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "vscode-folder-open",
+            "status": "absent",
+            "paths": [
+              ".vscode/tasks.json"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "git-default-hooks",
+            "status": "absent",
+            "paths": [
+              ".git/hooks"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "python-build-system",
+            "status": "scanned",
+            "paths": [
+              "pyproject.toml"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "mcp-config-presence",
+            "status": "absent",
+            "paths": [
+              ".mcp.json"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "claude-hooks-presence",
+            "status": "absent",
+            "paths": [
+              ".claude/settings.json"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "codex-hooks-presence",
+            "status": "absent",
+            "paths": [
+              ".codex/hooks.json"
+            ],
+            "issueIds": []
+          }
+        ],
+        "summary": {
+          "findingCount": 1,
+          "reviewRequiredCount": 0,
+          "issueCount": 0
+        },
+        "findings": [
+          {
+            "id": "f1",
+            "ruleId": "python.build-backend-declaration",
+            "surfaceId": "python-build-system",
+            "location": {
+              "path": "pyproject.toml",
+              "kind": "toml-key",
+              "selector": "build-system.build-backend",
+              "line": null
+            },
+            "trigger": {
+              "event": "python:build-backend-load",
+              "requiredConditions": [
+                "matching build frontend operation",
+                "backend loading enabled by frontend"
+              ]
+            },
+            "reviewLevel": "notice",
+            "confidence": "declared",
+            "activation": "conditional",
+            "message": "A build backend is declared; its content is omitted.",
+            "contentOmitted": true
+          }
+        ],
+        "issues": [],
+        "fatalError": null,
+        "exitCode": 0
+      }
+    },
+    {
+      "id": "HC-G0-5",
+      "argument": ".",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "provenance": {
+        "sourceFixture": "xarray-tasks.json",
+        "destination": ".vscode/tasks.json",
+        "sha256": "1180fcff65685c9da1125c7f148d203d634b86e7211b2f11f5ccfb598b1f9d58",
+        "otherSurfaces": "absent in isolated temporary root"
+      },
+      "report": {
+        "schemaVersion": 1,
+        "scopeVersion": "0.1",
+        "toolVersion": "0.1.0",
+        "target": {
+          "root": "."
+        },
+        "coverage": {
+          "complete": true,
+          "reasonCodes": [],
+          "exclusions": [
+            "agent-config-semantics",
+            "dependencies-and-workspaces",
+            "effective-git-configuration",
+            "implicit-build-hooks",
+            "referenced-code-and-command-resolution",
+            "user-and-system-config"
+          ]
+        },
+        "surfaces": [
+          {
+            "id": "npm-lifecycle",
+            "status": "absent",
+            "paths": [
+              "package.json"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "vscode-folder-open",
+            "status": "scanned",
+            "paths": [
+              ".vscode/tasks.json"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "git-default-hooks",
+            "status": "absent",
+            "paths": [
+              ".git/hooks"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "python-build-system",
+            "status": "absent",
+            "paths": [
+              "pyproject.toml"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "mcp-config-presence",
+            "status": "absent",
+            "paths": [
+              ".mcp.json"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "claude-hooks-presence",
+            "status": "absent",
+            "paths": [
+              ".claude/settings.json"
+            ],
+            "issueIds": []
+          },
+          {
+            "id": "codex-hooks-presence",
+            "status": "absent",
+            "paths": [
+              ".codex/hooks.json"
+            ],
+            "issueIds": []
+          }
+        ],
+        "summary": {
+          "findingCount": 1,
+          "reviewRequiredCount": 1,
+          "issueCount": 0
+        },
+        "findings": [
+          {
+            "id": "f1",
+            "ruleId": "vscode.folder-open-task",
+            "surfaceId": "vscode-folder-open",
+            "location": {
+              "path": ".vscode/tasks.json",
+              "kind": "json-pointer",
+              "selector": "/tasks/0/runOptions/runOn",
+              "line": null
+            },
+            "trigger": {
+              "event": "vscode:folder-open",
+              "requiredConditions": [
+                "automatic tasks allowed",
+                "workspace trust and user approval",
+                "matching task configuration and VS Code version"
+              ]
+            },
+            "reviewLevel": "review-required",
+            "confidence": "declared",
+            "activation": "conditional",
+            "message": "A folder-open task is declared; its content is omitted.",
+            "contentOmitted": true
+          }
+        ],
+        "issues": [],
+        "fatalError": null,
+        "exitCode": 1
+      }
+    }
+  ]
+}
