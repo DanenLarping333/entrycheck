@@ -101,7 +101,7 @@ class ReviewRegressions(Workspace):
     def test_git_reparse_metadata_reports_failing_component(self):
         from types import SimpleNamespace
         real = self.tool.os.lstat
-        root = self.root
+        root = Path(os.path.realpath(self.root))
         def reparse(path, *args, **kwargs):
             if Path(path) == root / ".git":
                 return SimpleNamespace(st_mode=stat.S_IFDIR | 0o755, st_file_attributes=0x400)
