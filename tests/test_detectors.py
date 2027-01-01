@@ -34,15 +34,27 @@ class DetectorTests(Workspace):
         self.assertTrue(all(s["status"] == "absent" for s in result["surfaces"]))
         self.assertEqual(result["coverage"]["exclusions"], sorted(set(result["coverage"]["exclusions"])))
 
-    def test_all_seven_lifecycle_keys(self):
-        keys = ["preinstall", "install", "postinstall", "prepublish", "preprepare", "prepare", "postprepare"]
+    def test_all_ten_lifecycle_keys(self):
+        keys = [
+            "preinstall", "install", "postinstall", "prepublish",
+            "preprepare", "prepare", "postprepare",
+            "predependencies", "dependencies", "postdependencies",
+        ]
         self.put("package.json", json.dumps({"scripts": dict.fromkeys(keys, "SYNTHETIC_SECRET")}))
         result = self.scan()
         self.assertEqual(result["exitCode"], 1)
-        self.assertEqual(len(result["findings"]), 7)
+        self.assertEqual(len(result["findings"]), 10)
         self.assertEqual({f["location"]["selector"] for f in result["findings"]}, {"/scripts/" + k for k in keys})
         self.assertNotIn("SYNTHETIC_SECRET", json.dumps(result))
         self.assertTrue(all(f["activation"] == "conditional" and f["contentOmitted"] for f in result["findings"]))
+
+    def test_dependencies_lifecycle_alone_triggers_finding(self):
+        for key in ("predependencies", "dependencies", "postdependencies"):
+            with self.subTest(key=key):
+                self.put("package.json", json.dumps({"scripts": {key: "inert"}}))
+                result = self.scan()
+                self.assertEqual(result["exitCode"], 1)
+                self.assertEqual([f["location"]["selector"] for f in result["findings"]], [f"/scripts/{key}"])
 
     def test_manual_scripts_empty_and_whitespace_ignored(self):
         self.put("package.json", '{"scripts":{"test":"exit 9","build":"bad","install":"  ","prepare":""}}')
@@ -123,7 +135,14 @@ class DetectorTests(Workspace):
         self.assertEqual(result["summary"]["reviewRequiredCount"], 1)
 
     def test_git_metadata_no_body_reads(self):
-        for name in self.tool.HOOKS:
+        expected_hooks = (
+            "pre-commit", "prepare-commit-msg", "commit-msg", "post-commit",
+            "pre-push", "post-checkout", "post-merge", "pre-rebase",
+            "post-rewrite", "pre-merge-commit", "post-index-change",
+            "reference-transaction", "applypatch-msg", "pre-applypatch",
+            "post-applypatch", "pre-auto-gc",
+        )
+        for name in expected_hooks:
             self.put(".git/hooks/" + name, b"x")
         self.put(".git/hooks/not-in-scope", b"x")
         self.put(".git/hooks/pre-commit.sample", b"x")
@@ -135,7 +154,7 @@ class DetectorTests(Workspace):
         with patch.object(self.tool.Reader, "read", new=guarded):
             result = self.scan()
         self.assertEqual(result["exitCode"], 1)
-        self.assertEqual(len(result["findings"]), 8)
+        self.assertEqual(len(result["findings"]), 16)
         self.assertTrue(all(f["confidence"] == "inferred" for f in result["findings"]))
 
     def test_empty_hook_and_sample_ignored(self):

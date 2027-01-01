@@ -21,10 +21,14 @@ MAX_FINDINGS = 512
 HOOKS = (
     "pre-commit", "prepare-commit-msg", "commit-msg", "post-commit",
     "pre-push", "post-checkout", "post-merge", "pre-rebase",
+    "post-rewrite", "pre-merge-commit", "post-index-change",
+    "reference-transaction", "applypatch-msg", "pre-applypatch",
+    "post-applypatch", "pre-auto-gc",
 )
 LIFECYCLES = (
     "preinstall", "install", "postinstall", "prepublish",
     "preprepare", "prepare", "postprepare",
+    "predependencies", "dependencies", "postdependencies",
 )
 SURFACES = (
     ("npm-lifecycle", "package.json"),

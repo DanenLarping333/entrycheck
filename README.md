@@ -2,7 +2,7 @@
 
 Read-only inventory of selected execution declarations in a repository. Python 3.11+ standard library only.
 
-Local v0.1 implementation. Not published. A finding describes configuration and a conditional trigger, not malware or confirmed execution. Exit 0 is not proof of safety.
+v0.1 source-only release. A finding describes configuration and a conditional trigger, not malware or confirmed execution. Exit 0 is not proof of safety.
 
 ## Run
 
@@ -26,9 +26,9 @@ On Windows, use the full path to your trusted python.exe if command resolution i
 
 | Surface | v0.1 behavior |
 | --- | --- |
-| package.json | Seven non-empty lifecycle strings: preinstall, install, postinstall, prepublish, preprepare, prepare, postprepare |
+| package.json | Ten non-empty lifecycle strings: preinstall, install, postinstall, prepublish, preprepare, prepare, postprepare, predependencies, dependencies, postdependencies |
 | .vscode/tasks.json | JSONC subset, version 2.0.0, base tasks with runOptions.runOn = folderOpen, including dependsOn-only tasks |
-| .git/hooks | Metadata only for pre-commit, prepare-commit-msg, commit-msg, post-commit, pre-push, post-checkout, post-merge, pre-rebase |
+| .git/hooks | Metadata only for pre-commit, prepare-commit-msg, commit-msg, post-commit, pre-push, post-checkout, post-merge, pre-rebase, post-rewrite, pre-merge-commit, post-index-change, reference-transaction, applypatch-msg, pre-applypatch, post-applypatch, pre-auto-gc |
 | pyproject.toml | Explicit build-system backend declaration and backend-path, using tomllib |
 | .mcp.json | Presence only; unsupported semantics and partial coverage when present |
 | .claude/settings.json | Presence only; unsupported semantics and partial coverage when present |
@@ -38,7 +38,7 @@ A normal clone does not copy the source repository's .git/hooks. Default-hook in
 
 Malformed tasks do not suppress valid sibling folderOpen declarations. The first malformed-task diagnostic is retained to bound output. runOptions/tasks inside windows/osx/linux blocks, and global runOptions, are not resolved: they produce unsupported-surface and partial coverage. No OS-specific runtime target or activation is guessed.
 
-The scanner does not recursively inspect dependencies, workspaces, command references, build backend code, .npmrc, package-manager plugins, setup.py, conftest.py, devcontainers, arbitrary shell scripts, global/user configuration, or CI behavior. .claude/settings.local.json and .vscode/mcp.json are also excluded. Git worktree pointers and commondir indirection are partial; external Git metadata is not followed.
+The scanner does not recursively inspect dependencies, workspaces, command references, build backend code, `binding.gyp` (implicit `node-gyp rebuild`, covered by exclusion `implicit-build-hooks`), .npmrc, package-manager plugins, setup.py, conftest.py, devcontainers, arbitrary shell scripts, global/user configuration, or CI behavior. .claude/settings.local.json and .vscode/mcp.json are also excluded. Git worktree pointers and commondir indirection are partial; external Git metadata is not followed.
 
 ## Exit codes
 
@@ -73,7 +73,7 @@ python -I -S -B -m unittest discover -s tests -v
 
 Run from this trusted checkout. unittest discovers test_*.py only within tests; upstream JSON/TOML fixtures are data. No fixture wrapper or target module is executed.
 
-Tests cover startup poisoning, raw payload omission, byte-for-byte input hashes, delayed pipe consumption, broken pipes, parser boundaries, limits, and capability-dependent filesystem behavior. Skipped tests are not passes. Hosted CI is configured but has not been run for this unpublished checkout.
+Tests cover startup poisoning, raw payload omission, byte-for-byte input hashes, delayed pipe consumption, broken pipes, parser boundaries, limits, and capability-dependent filesystem behavior. Skipped tests are not passes. GitHub Actions CI runs the same isolated suite on Ubuntu and Windows across Python 3.11 and 3.13.
 
 Original code uses the MIT license. Upstream test data retains its own license and provenance under tests/fixtures/upstream.
 
