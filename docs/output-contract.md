@@ -11,7 +11,7 @@ All top-level fields are mandatory:
 - toolVersion: string.
 - target: {"root": original_argument}, or null on fatal errors.
 - coverage: {complete: boolean, reasonCodes: string[], exclusions: string[]}.
-- surfaces: seven ordered surface objects on nonfatal reports; empty on fatal.
+- surfaces: fourteen ordered surface objects on nonfatal reports; empty on fatal.
 - summary: {findingCount, reviewRequiredCount, issueCount}, all nonnegative integers.
 - findings: array.
 - issues: array.
@@ -34,6 +34,15 @@ Order:
 5. mcp-config-presence: .mcp.json
 6. claude-hooks-presence: .claude/settings.json
 7. codex-hooks-presence: .codex/hooks.json
+8. python-setup-script-presence: setup.py
+9. npm-native-build-presence: binding.gyp
+10. devcontainer-presence: .devcontainer/devcontainer.json
+11. devcontainer-root-presence: .devcontainer.json
+12. vscode-mcp-presence: .vscode/mcp.json
+13. claude-local-settings-presence: .claude/settings.local.json
+14. git-config-execution-keys: .git/config
+
+Surfaces 8-13 are presence-only. Surface 14 reads .git/config and is unsupported when it sets core.hooksPath, core.sshCommand, a non-boolean core.fsmonitor, or an include/includeIf section; values are never reported and includes are not followed. A non-empty package.json `workspaces` field adds unsupported-surface at /workspaces. A bare repository layout (HEAD, objects, refs without .git) adds unsupported-surface on git-default-hooks.
 
 Status is scanned, absent, partial, unsupported, or skipped. Multiple problems can share one surface; issueIds preserves every distinct recorded issue even if the surface has only one status label. Anything except scanned/absent implies incomplete coverage.
 

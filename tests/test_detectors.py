@@ -30,7 +30,7 @@ class DetectorTests(Workspace):
         self.assertEqual(result["exitCode"], 0)
         self.assertEqual(result["summary"], {"findingCount": 0, "reviewRequiredCount": 0, "issueCount": 0})
         self.assertTrue(result["coverage"]["complete"])
-        self.assertEqual(len(result["surfaces"]), 7)
+        self.assertEqual(len(result["surfaces"]), 14)
         self.assertTrue(all(s["status"] == "absent" for s in result["surfaces"]))
         self.assertEqual(result["coverage"]["exclusions"], sorted(set(result["coverage"]["exclusions"])))
 
@@ -148,7 +148,7 @@ class DetectorTests(Workspace):
         self.put(".git/hooks/pre-commit.sample", b"x")
         read = self.tool.Reader.read
         def guarded(reader, path):
-            if path.startswith(".git/"):
+            if path.startswith(".git/hooks/"):
                 self.fail("Hook body read")
             return read(reader, path)
         with patch.object(self.tool.Reader, "read", new=guarded):

@@ -11,7 +11,13 @@ import os
 from pathlib import Path
 import stat
 import sys
-import tomllib
+
+try:
+    import tomllib
+except ImportError:
+    # Exit 3 (fatal), never 1, which means "review required".
+    sys.stderr.write("entrycheck requires Python 3.11 or newer.\n")
+    raise SystemExit(3) from None
 
 VERSION = "0.1.0"
 MAX_FILE_BYTES = 1024 * 1024
@@ -24,7 +30,14 @@ HOOKS = (
     "post-rewrite", "pre-merge-commit", "post-index-change",
     "reference-transaction", "applypatch-msg", "pre-applypatch",
     "post-applypatch", "pre-auto-gc",
+    "pre-receive", "update", "post-receive", "post-update",
+    "push-to-checkout", "proc-receive", "sendemail-validate",
+    "fsmonitor-watchman",
 )
+# git config keys that make ordinary git commands run a chosen program or
+# pull in more configuration. Values are never reported.
+GIT_EXEC_KEYS = {"core.hookspath", "core.fsmonitor", "core.sshcommand"}
+BOOLEAN_VALUES = {"", "true", "false", "yes", "no", "on", "off", "0", "1"}
 LIFECYCLES = (
     "preinstall", "install", "postinstall", "prepublish",
     "preprepare", "prepare", "postprepare",
@@ -38,6 +51,13 @@ SURFACES = (
     ("mcp-config-presence", ".mcp.json"),
     ("claude-hooks-presence", ".claude/settings.json"),
     ("codex-hooks-presence", ".codex/hooks.json"),
+    ("python-setup-script-presence", "setup.py"),
+    ("npm-native-build-presence", "binding.gyp"),
+    ("devcontainer-presence", ".devcontainer/devcontainer.json"),
+    ("devcontainer-root-presence", ".devcontainer.json"),
+    ("vscode-mcp-presence", ".vscode/mcp.json"),
+    ("claude-local-settings-presence", ".claude/settings.local.json"),
+    ("git-config-execution-keys", ".git/config"),
 )
 EXCLUSIONS = sorted((
     "agent-config-semantics", "dependencies-and-workspaces",
@@ -365,6 +385,29 @@ def parse_json(text, jsonc=False):
         raise ScanIssue("invalid-jsonc" if jsonc else "invalid-json") from None
 
 
+def git_config_runs_code(text):
+    """Line-based, conservative check; does not resolve includes."""
+    section = ""
+    for line in text.split("\n"):
+        line = line.strip()
+        if line.startswith("["):
+            header, _, line = line[1:].partition("]")
+            section = header.split('"', 1)[0].strip().lower()
+            if section.startswith("include"):
+                return True
+            line = line.strip()
+        if not line or line[0] in "#;":
+            continue
+        name, _, value = line.partition("=")
+        key = section + "." + name.strip().lower()
+        if key not in GIT_EXEC_KEYS:
+            continue
+        value = value.strip().strip('"').lower()
+        if key != "core.fsmonitor" or value not in BOOLEAN_VALUES:
+            return True
+    return False
+
+
 def base_report(target=None):
     return {
         "schemaVersion": 1, "scopeVersion": "0.1", "toolVersion": VERSION,
@@ -436,6 +479,9 @@ class Inspector:
         })
 
     def npm(self, data, path):
+        if data.get("workspaces"):
+            # Member manifests can declare lifecycle scripts; they are not walked.
+            self.issue("unsupported-surface", path, "json-pointer", "/workspaces")
         if "scripts" not in data:
             return
         scripts = data["scripts"]
@@ -561,6 +607,10 @@ class Inspector:
     def git(self, path):
         git = self.reader.probe(".git")
         if git is None:
+            if all(self.reader.probe(name) is not None for name in ("HEAD", "objects", "refs")):
+                # Bare repository layout: its hooks and config are not inspected.
+                self.issue("unsupported-surface", "HEAD")
+                return
             self.surface["status"] = "absent"
             return
         if stat.S_ISREG(git.st_mode):
@@ -592,6 +642,18 @@ class Inspector:
             except ScanIssue as error:
                 self.issue(error.code, error.path or hook)
 
+    def git_config(self, path):
+        git = self.reader.probe(".git")
+        if git is None or not stat.S_ISDIR(git.st_mode):
+            # The git-default-hooks surface already reports indirection.
+            self.surface["status"] = "absent"
+            return
+        body = self.reader.read(path)
+        if body is None:
+            self.surface["status"] = "absent"
+        elif git_config_runs_code(decode(body)):
+            self.issue("unsupported-surface", path)
+
     def inspect(self):
         for index, (surface_id, path) in enumerate(SURFACES):
             self.surface = {"id": surface_id, "status": "scanned",
@@ -606,6 +668,8 @@ class Inspector:
                     self.git(path)
                 elif index == 3:
                     self.config(path, "toml", self.python)
+                elif surface_id == "git-config-execution-keys":
+                    self.git_config(path)
                 else:
                     info = self.reader.probe(path)
                     if info is None:

@@ -2,6 +2,8 @@
 
 This checklist describes the local tree after the independently reviewed r2 package. No commit, push, publication, or hosted CI is implied.
 
+The 2027-01-02 audit fixes (more presence-only surfaces, git config keys, server hooks) are newer than the evidence below and are not independently reviewed. Test counts and surface counts in the sections below describe the earlier tree.
+
 ## Scope freeze
 
 - Keep Python 3.11+ standard library only, one trusted single-file CLI, four detectors and three presence-only checks.
